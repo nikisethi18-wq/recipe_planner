@@ -1041,3 +1041,20 @@ img {
         text-align: center;
     }
 }
+
+
+.similar-recipes-section {
+  margin-top: 50px;
+  padding-bottom: 40px;
+}
+
+.similar-recipes-section .section-subtitle {
+  margin-bottom: 24px;
+}
+
+.similar-recipes-section .recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
