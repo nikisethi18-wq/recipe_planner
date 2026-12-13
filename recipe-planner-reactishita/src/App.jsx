@@ -11,6 +11,7 @@ import MealPlanner from "./pages/MealPlanner.jsx";
 import RecipeDetails from "./pages/RecipeDetails.jsx";
 import IngredientSearch from "./pages/IngredientSearch.jsx";
 import SurpriseMe from "./pages/surpriseme.jsx";
+import TasteBud from "./pages/TasteBud.jsx";
 
 
 function Protected({ children }) {
@@ -71,6 +72,10 @@ export default function App() {
         path="/surprise-me"
         element={<WithLayout><SurpriseMe /></WithLayout>}
       />
+      <Route
+  path="/taste-bud"
+  element={<WithLayout><TasteBud /></WithLayout>}
+/>
 
       <Route
         path="/recipe/:id"

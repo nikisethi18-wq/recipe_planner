@@ -145,7 +145,22 @@ export default function Home() {
         )}
 
       </section>
+{/* TASTE BUD FEATURE */}
 
+<section className="taste-bud-section">
+
+  <h2>What's Your Mood to Eat Today? 💚</h2>
+
+  <p>Choose your craving and discover delicious recipes!</p>
+
+  <button
+    className="btn btn-primary"
+    onClick={() => navigate("/taste-bud")}
+  >
+    Explore Taste Bud →
+  </button>
+
+</section>
 
       {/* FEATURED RECIPES */}
 
