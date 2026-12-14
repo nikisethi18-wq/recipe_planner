@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { saveApiRecipe } from "../apiRecipes.js";
 
 const API = "https://www.themealdb.com/api/json/v1/1";
 
@@ -105,15 +106,24 @@ const response = await fetch(`${API}/filter.php?a=India`);      const data = awa
         }
       }
 
-      setRecipe({
-        id: meal.idMeal,
-        name: meal.strMeal,
-        image: meal.strMealThumb,
-        category: meal.strCategory,
-        cuisine: meal.strArea,
-        ingredients,
-        instructions: meal.strInstructions
-      });
+      const formattedRecipe = {
+  id: `api-${meal.idMeal}`,
+  name: meal.strMeal,
+  image: meal.strMealThumb,
+  category: meal.strCategory || "Other",
+  cuisine: meal.strArea || "International",
+  time: "Not specified",
+  difficulty: "Not specified",
+  ingredients,
+  instructions: meal.strInstructions
+    ? [meal.strInstructions]
+    : []
+};
+
+// Save recipe for Similar Recipe Suggestions
+saveApiRecipe(formattedRecipe);
+
+setRecipe(formattedRecipe);
 
     } catch (err) {
       setError(
@@ -207,9 +217,11 @@ const response = await fetch(`${API}/filter.php?a=India`);      const data = awa
             <section>
               <h2>Instructions</h2>
 
-              <p className="surprise-instructions">
-                {recipe.instructions}
-              </p>
+              <div className="surprise-instructions">
+  {recipe.instructions.map((item, index) => (
+    <p key={index}>{item}</p>
+  ))}
+</div>
             </section>
 
           </div>

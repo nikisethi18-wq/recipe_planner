@@ -3,46 +3,54 @@ import { Link, useParams } from "react-router-dom";
 import { recipes } from "../recipes.js";
 import RecipeCard from "../components/RecipeCard.jsx";
 import StarRating from "../components/StarRating.jsx";
+import { getApiRecipe } from "../apiRecipes.js";
+import { getAllApiRecipes } from "../apiRecipes.js";
 
 function getSimilarRecipes(currentRecipe) {
-  const currentIngredients = currentRecipe.ingredients.map(item =>
-    item.toLowerCase().replace(/[0-9½¼¾.,]/g, "").trim()
-  );
+  const allRecipes = [
+    ...recipes,
+    ...getAllApiRecipes()
+  ];
 
-  return recipes
-    .filter(recipe => recipe.id !== currentRecipe.id)
+  const normalize = (item) =>
+    item.toLowerCase()
+      .replace(/[0-9½¼¾.,]/g, "")
+      .trim();
+
+  const currentIngredients = (currentRecipe.ingredients || []).map(normalize);
+
+  const scoredRecipes = allRecipes
+    .filter(recipe => String(recipe.id) !== String(currentRecipe.id))
     .map(recipe => {
-      const commonIngredients = recipe.ingredients.filter(item => {
-        const ingredient = item.toLowerCase().replace(/[0-9½¼¾.,]/g, "").trim();
+      const ingredients = (recipe.ingredients || []).map(normalize);
 
-        return currentIngredients.some(current =>
-          current.includes(ingredient) || ingredient.includes(current)
-        );
-      }).length;
+      const commonIngredients = ingredients.filter(ingredient =>
+        currentIngredients.some(current =>
+          current.includes(ingredient) ||
+          ingredient.includes(current)
+        )
+      ).length;
 
       let score = commonIngredients * 2;
 
-      if (recipe.cuisine === currentRecipe.cuisine) {
-        score += 3;
-      }
-
-      if (recipe.category === currentRecipe.category) {
-        score += 2;
-      }
+      if (recipe.cuisine === currentRecipe.cuisine) score += 3;
+      if (recipe.category === currentRecipe.category) score += 2;
 
       return { ...recipe, similarityScore: score };
     })
-    .filter(recipe => recipe.similarityScore > 0)
-    .sort((a, b) => b.similarityScore - a.similarityScore)
-    .slice(0, 3);
+    .sort((a, b) => b.similarityScore - a.similarityScore);
+
+  return scoredRecipes.slice(0, 9);
 }
+
+    
 
 export default function RecipeDetails() {
   const { id } = useParams();
 
-  const recipe = recipes.find(
-    r => String(r.id) === String(id)
-  );
+  const recipe =
+  recipes.find(r => String(r.id) === String(id)) ||
+  getApiRecipe(id);
 
   if (!recipe) {
     return (
