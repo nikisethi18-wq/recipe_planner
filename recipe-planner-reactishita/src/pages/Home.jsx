@@ -92,59 +92,8 @@ export default function Home() {
 
       {/* SURPRISE ME FEATURE */}
 
-      <section className="surprise-section">
+      
 
-        <h2>Can't Decide What to Eat? 🎲</h2>
-
-        <p>
-          Let us surprise you with something delicious!
-        </p>
-
-        <button
-          className="btn btn-primary"
-          onClick={surpriseMe}
-          disabled={loading}
-        >
-          {loading ? "Finding a Recipe..." : "🎲 Surprise Me!"}
-        </button>
-
-        {error && <p className="error-message">{error}</p>}
-
-        {surpriseRecipe && (
-
-          <div className="surprise-card">
-
-            <img
-              src={surpriseRecipe.strMealThumb}
-              alt={surpriseRecipe.strMeal}
-              className="surprise-image"
-            />
-
-            <div className="surprise-details">
-
-              <h3>{surpriseRecipe.strMeal}</h3>
-
-              <p>
-                Category: {surpriseRecipe.strCategory}
-              </p>
-
-              <p>
-                Cuisine: {surpriseRecipe.strArea}
-              </p>
-
-              <h4>Instructions</h4>
-
-              <p>
-                {surpriseRecipe.strInstructions}
-              </p>
-
-            </div>
-
-          </div>
-
-        )}
-
-      </section>
 {/* TASTE BUD FEATURE */}
 
 <section className="taste-bud-section">
