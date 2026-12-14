@@ -14,6 +14,7 @@ const links = [
   ["/", "Home"],
   ["/recipes", "Recipes"],
   ["/ingredient-search", "What Can I Make?"],
+  ["/surprise-me", "Surprise Me!"],
   ["/favourites", "Favourites"],
   ["/meal-planner", "Meal Planner"]
 ];
